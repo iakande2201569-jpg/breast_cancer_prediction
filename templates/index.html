@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 40px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { text-align: center; color: #d63384; margin-bottom: 10px; }
+        p.disclaimer { font-size: 11px; color: #888; text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #d63384; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 10px; }
+        button:hover { background: #b02a6a; }
+        .result { margin-top: 25px; padding: 15px; text-align: center; border-radius: 8px; font-size: 18px; font-weight: bold; }
+        .malignant { background: #f8d7da; color: #842029; border: 1px solid #f5c2c7; }
+        .benign { background: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Tumor Predictor</h2>
+        <p class="disclaimer">Educational Purpose Only. Not for Medical Diagnosis.</p>
+        <form method="POST">
+            <div class="form-group">
+                <label>Radius Mean:</label>
+                <input type="number" step="0.001" name="radius_mean" required value="14.0">
+            </div>
+            <div class="form-group">
+                <label>Texture Mean:</label>
+                <input type="number" step="0.001" name="texture_mean" required value="19.0">
+            </div>
+            <div class="form-group">
+                <label>Perimeter Mean:</label>
+                <input type="number" step="0.001" name="perimeter_mean" required value="90.0">
+            </div>
+            <div class="form-group">
+                <label>Area Mean:</label>
+                <input type="number" step="0.001" name="area_mean" required value="650.0">
+            </div>
+            <div class="form-group">
+                <label>Smoothness Mean:</label>
+                <input type="number" step="0.00001" name="smoothness_mean" required value="0.1">
+            </div>
+            <button type="submit">Analyze Results</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result {{ 'malignant' if prediction == 'Malignant' else 'benign' }}">
+            Prediction: {{ prediction }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
